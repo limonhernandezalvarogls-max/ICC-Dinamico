@@ -1589,7 +1589,7 @@ window.__clpReadWorkbook = readWorkbook;
 
   /* ---------- CLIENTES ---------- */
   async function cargarClientes() {
-    var r = await db.from('clientes').select('*').order('id', { ascending: true });
+    var r = await db.from('CLIENTES').select('*').order('id', { ascending: true });
     if (r.error) { msg('cliMsg', r.error.message, 'err'); return; }
     var filas = (r.data || []).map(function (c) {
       var f = ''; try { f = new Date(c.created_at).toLocaleDateString('es-ES'); } catch (e) {}
@@ -1607,7 +1607,7 @@ window.__clpReadWorkbook = readWorkbook;
       b.addEventListener('click', async function () {
         var v = prompt('Nuevo nombre del cliente', b.getAttribute('data-nom'));
         if (v == null || !v.trim()) return;
-        var u = await db.from('clientes').update({ nombre: v.trim() }).eq('id', b.getAttribute('data-ren'));
+        var u = await db.from('CLIENTES').update({ nombre: v.trim() }).eq('id', b.getAttribute('data-ren'));
         msg('cliMsg', u.error ? u.error.message : 'Cliente actualizado.', u.error ? 'err' : 'ok');
         cargarClientes();
       });
@@ -1615,7 +1615,7 @@ window.__clpReadWorkbook = readWorkbook;
     $('cliTb').querySelectorAll('[data-del]').forEach(function (b) {
       b.addEventListener('click', async function () {
         if (!confirm('¿Eliminar este cliente? Se eliminarán también sus usuarios e informes si tienes ON DELETE CASCADE; revísalos antes.')) return;
-        var d = await db.from('clientes').delete().eq('id', b.getAttribute('data-del'));
+        var d = await db.from('CLIENTES').delete().eq('id', b.getAttribute('data-del'));
         msg('cliMsg', d.error ? d.error.message : 'Cliente eliminado.', d.error ? 'err' : 'ok');
         cargarClientes();
       });
@@ -1624,7 +1624,7 @@ window.__clpReadWorkbook = readWorkbook;
   $('cliCrear').addEventListener('click', async function () {
     var v = $('cliNombre').value.trim();
     if (!v) { msg('cliMsg', 'Escribe un nombre de cliente.', 'err'); return; }
-    var r = await db.from('clientes').insert({ nombre: v });
+    var r = await db.from('CLIENTES').insert({ nombre: v });
     if (r.error) { msg('cliMsg', r.error.message, 'err'); return; }
     $('cliNombre').value = ''; msg('cliMsg', 'Cliente creado.', 'ok'); cargarClientes();
   });
