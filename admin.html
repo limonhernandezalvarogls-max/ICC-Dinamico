@@ -1682,7 +1682,7 @@ window.__clpReadWorkbook = readWorkbook;
   async function cargarInformes() {
     var clienteId = $('infCliente').value;
     if (!clienteId) return;
-    var r = await db.from('informes').select('id, nombre, created_at')
+    var r = await db.from('Informes').select('id, nombre, created_at')
       .eq('cliente_id', clienteId).order('created_at', { ascending: false });
     if (r.error) { msg('infMsg', r.error.message, 'err'); return; }
     $('infTb').innerHTML = (r.data || []).map(function (i) {
@@ -1695,7 +1695,7 @@ window.__clpReadWorkbook = readWorkbook;
       b.addEventListener('click', async function () {
         if (!rawCapturado) { msg('infMsg', 'Importa primero un Excel en esta sesión.', 'err'); return; }
         if (!confirm('¿Sobrescribir el informe ' + b.getAttribute('data-over') + ' con los datos del Excel importado?')) return;
-        var u = await db.from('informes').update({
+        var u = await db.from('Informes').update({
           datos_json: rawCapturado,
           nombre: $('infNombre').value.trim() || undefined
         }).eq('id', b.getAttribute('data-over'));
@@ -1706,7 +1706,7 @@ window.__clpReadWorkbook = readWorkbook;
     $('infTb').querySelectorAll('[data-del]').forEach(function (b) {
       b.addEventListener('click', async function () {
         if (!confirm('¿Eliminar este informe de forma permanente?')) return;
-        var d = await db.from('informes').delete().eq('id', b.getAttribute('data-del'));
+        var d = await db.from('Informes').delete().eq('id', b.getAttribute('data-del'));
         msg('infMsg', d.error ? d.error.message : 'Informe eliminado.', d.error ? 'err' : 'ok');
         cargarInformes();
       });
@@ -1740,7 +1740,7 @@ window.__clpReadWorkbook = readWorkbook;
     if (!rawCapturado) { msg('infMsg', 'Importa primero un Excel.', 'err'); return; }
     if (!clienteId || !nombre) { msg('infMsg', 'Indica cliente y nombre del informe.', 'err'); return; }
     $('infPublicar').disabled = true; msg('infMsg', 'Publicando…');
-    var r = await db.from('informes').insert({
+    var r = await db.from('Informes').insert({
       cliente_id: Number(clienteId),
       nombre: nombre,
       datos_json: rawCapturado
