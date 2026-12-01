@@ -1495,7 +1495,7 @@ window.__clpReadWorkbook = readWorkbook;
   var clienteNombre = (ucRes.data.clientes && ucRes.data.clientes.nombre) || '';
 
   /* 4) Informes del cliente (RLS ya limita a los suyos) */
-  var listRes = await db.from('informes')
+  var listRes = await db.from('Informes')
     .select('id, nombre, created_at')
     .eq('cliente_id', clienteId)
     .order('created_at', { ascending: false });
@@ -1510,7 +1510,7 @@ window.__clpReadWorkbook = readWorkbook;
 
   async function mostrar(id) {
     if (!id) return;
-    var r = await db.from('informes').select('datos_json, nombre, created_at').eq('id', id).maybeSingle();
+    var r = await db.from('Informes').select('datos_json, nombre, created_at').eq('id', id).maybeSingle();
     if (!r || !r.data || !r.data.datos_json) { alert('No se pudo cargar el informe seleccionado.'); return; }
     if (typeof window.__clpBoot !== 'function') { console.error('[CLP SaaS] No existe __clpBoot'); return; }
     window.__clpBoot(r.data.datos_json, 'Supabase · ' + (r.data.nombre || 'informe'));
